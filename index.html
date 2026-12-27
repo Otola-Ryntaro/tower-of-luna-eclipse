@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>tower of luna eclipse</title>
+<meta name="theme-color" content="#0b0b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffdd85' d='M20 16A9 9 0 018 3a9.5 9.5 0 1012 13zM18 2l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="bridge.webp">
+<link rel="preload" as="image" href="party.webp">
+</head>
+<body>
+<main>
+<header>
+  <h1><i data-pix="logo"></i>tower of luna eclipse</h1>
+  <div class="record"><i data-ico="trophy"></i>最高到達 <b id="best">1 層</b></div>
+  <div class="wallet">
+    <button data-go="smith" title="金貨で呪いを付ける" aria-label="金貨と呪鍛"><i data-pix="coin"></i><b id="gold">100</b></button>
+    <button data-go="perks" title="月晶で永続強化" aria-label="月晶と永続強化"><i data-pix="gem"></i><b id="gems">1</b></button>
+  </div>
+  <div class="utilities">
+    <button id="audio" data-go="audio" aria-label="効果音" title="効果音"></button>
+    <button data-go="help" title="遊び方" aria-label="遊び方"><i data-ico="book"></i></button>
+    <button data-go="settings" aria-label="設定" title="設定"><i data-ico="cog"></i></button>
+  </div>
+</header>
+<section class="battle" aria-label="戦闘">
+  <div class="scene" id="scene">
+    <div id="back"></div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="hud">
+      <div class="fighter">
+        <div class="who"><strong>黒衣の騎士</strong><span id="level"></span></div>
+        <div class="bar"><div id="hp"></div></div>
+        <div class="meter"><span id="hpText"></span><span id="guard"></span></div>
+      </div>
+      <div class="fighter villain">
+        <div class="who"><strong id="monster"></strong><span id="enemyLevel"></span></div>
+        <div class="bar"><div id="ehp"></div></div>
+        <div class="meter"><span id="enemyHp"></span></div>
+      </div>
+    </div>
+    <div class="location"><h2 id="floor"></h2><div id="area"></div></div>
+    <div id="drop" aria-live="polite"></div>
+    <div id="pauseMark" hidden>一時停止中</div>
+    <div id="fail" hidden></div>
+    <div class="controls">
+      <div class="transport">
+        <button data-go="pause" id="pause" title="一時停止 / 再開" aria-label="一時停止 / 再開"></button>
+        <div class="speed"><button data-go="speed" data-id="1">×1</button><button data-go="speed" data-id="2">×2</button><button data-go="speed" data-id="4">×4</button><button data-go="speed" data-id="16">×16</button></div>
+      </div>
+      <div id="road"></div>
+      <button data-go="potion" id="pot" title="最大HPの55%を回復"><i data-pix="pot"></i><span>回復薬</span><b id="count"></b></button>
+    </div>
+  </div>
+  <div class="edge e1"></div><div class="edge e2"></div><div class="edge e3"></div><div class="edge e4"></div>
+</section>
+
+<section class="journey">
+ <button data-go="gate" id="gate" aria-label="再開階層を変更"></button>
+ <div class="track"><div id="bossTrack"></div><b id="goal"></b></div>
+ <button data-go="perks" id="marks"></button>
+</section>
+<div class="layout">
+ <section class="panel loadout">
+   <div class="head"><h2><i data-ico="shield"></i>装備</h2><button data-go="sets" class="link">刻印・呪い</button></div>
+   <button id="stats" data-go="sets" class="stats" aria-label="能力と呪いの詳細"></button>
+   <div id="equipped"></div>
+   <button id="sets" data-go="sets"></button>
+ </section>
+ <section class="panel loot" id="loot">
+   <div class="head"><h2><i data-ico="chest"></i>戦利品</h2><label><input type="checkbox" id="auto">自動装備</label><label><input type="checkbox" id="recycle">下位品を分解</label></div>
+   <div id="decision" aria-live="polite"></div>
+ </section>
+</div>
+<nav>
+ <button class="compactStats" data-go="sets">能力</button>
+ <button data-go="smith"><i data-ico="anvil"></i>呪鍛</button>
+ <button data-go="perks"><i data-ico="spark"></i>永続強化</button>
+ <button data-go="dex"><i data-ico="book"></i>図鑑</button>
+ <button data-go="log"><i data-ico="log"></i>戦闘ログ</button>
+</nav>
+</main>
+<dialog id="modal" aria-labelledby="heading"></dialog>
+<div id="toast" role="status"></div>
+<script src="game.js"></script><script src="art.js"></script><script src="battle.js"></script><script src="ui.js"></script>
+</body>
+</html>
